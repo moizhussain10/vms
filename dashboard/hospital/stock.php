@@ -81,7 +81,9 @@ $out = mysqli_query($conn, "SELECT * FROM vaccines WHERE hospital_id = '$hospita
 
     <!-- Sidebar -->
     <div class="side">
-      <div class="brand"><span class="logo"><i class="fa-solid fa-shield-heart"></i></span> VaccineCare</div>
+      <div class="brand">
+        <img src="../assets/logo.jpeg" alt="VaccineCare Logo" style="height: 60px; width: auto; border-radius: 8px;">
+      </div>
       <div class="role">Hospital Panel</div>
       <a href="dashboard.php"><i class="fa-solid fa-clipboard-list"></i> Dashboard</a>
       <a href="stock.php" class="on"><i class="fa-solid fa-boxes-stacked"></i> Vaccine Stock</a>

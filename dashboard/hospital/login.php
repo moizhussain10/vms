@@ -3,38 +3,29 @@ include("../config/db.php");
 
 if (isset($_POST['login'])) {
   $email = $_POST['email'];
-  $password = $_POST['password'];
+  $password = sha1($_POST['password']);
 
-  $query = "SELECT * FROM hospitals WHERE email = '$email'";
-  $result = mysqli_query($conn, $query);
-  $count_users = mysqli_num_rows($result);
+  $query = "SELECT * FROM hospitals WHERE email = '$email' AND password = '$password'";
+  $res = mysqli_query($conn, $query);
 
-  if ($count_users > 0) {
-    $getdata = mysqli_fetch_array($result);
+  if (mysqli_num_rows($res) > 0) {
+    $row = mysqli_fetch_assoc($res);
 
-    if (sha1($password) == $getdata['password']) {
-      $_SESSION['hospital_id'] = $getdata['id'];
-      $_SESSION['hospital_name'] = $getdata['hospital_name'];
-
-      echo "<script>
-                alert('Login successful.');
-                window.location.href = 'dashboard.php';
-            </script>";
+    if ($row['status'] == 'Approved') {
+      $_SESSION['hospital_id'] = $row['id'];
+      $_SESSION['hospital_name'] = $row['hospital_name'];
+      header("Location: dashboard.php");
+      exit();
+    } elseif ($row['status'] == 'Pending') {
+      echo "<script>alert('Your request is pending please try again later.');</script>";
     } else {
-      echo "<script>
-                alert('Invalid email or password.');
-            </script>";
+      echo "<script>alert('Your request has been rejected.');</script>";
     }
   } else {
-    echo "<script>
-              alert(' Email Not found.');
-              window.location.href = 'register.php';
-          </script>";
+    echo "<script>alert('Invalid email or password.');</script>";
   }
 }
 ?>
-
-
 
 <!DOCTYPE html>
 <html lang="en">

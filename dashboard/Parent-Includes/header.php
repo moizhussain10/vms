@@ -31,14 +31,35 @@ if (!isset($activePage)) {
 
         <!-- Sidebar -->
         <div class="side">
-            <div class="brand"><span class="logo"><i class="fa-solid fa-shield-heart"></i></span> VaccineCare</div>
+            <div class="brand">
+                <img src="../assets/logo.jpeg" alt="VaccineCare Logo"
+                    style="height: 60px; width: auto; border-radius: 8px;">
+            </div>
             <div class="role">Parent Panel</div>
-            <a href="dashboard.php" class="<?php if ($activePage == "dashboard") { echo "on"; } ?>"><i class="fa-solid fa-house"></i> Dashboard</a>
-            <a href="child-details.php" class="<?php if ($activePage == "child-details") { echo "on"; } ?>"><i class="fa-solid fa-heart"></i> Child Details</a>
-            <a href="vaccination-dates.php" class="<?php if ($activePage == "vaccination-dates") { echo "on"; } ?>"><i class="fa-solid fa-calendar-days"></i> Vaccination Dates</a>
-            <a href="book-hospital.php" class="<?php if ($activePage == "book-hospital") { echo "on"; } ?>"><i class="fa-solid fa-hospital"></i> Book Hospital</a>
-            <a href="requests.php" class="<?php if ($activePage == "requests") { echo "on"; } ?>"><i class="fa-solid fa-inbox"></i> My Requests</a>
-            <a href="reports.php" class="<?php if ($activePage == "reports") { echo "on"; } ?>"><i class="fa-solid fa-file-lines"></i> Vaccination Reports</a>
+            <a href="dashboard.php" class="<?php if ($activePage == "dashboard") {
+                echo "on";
+            } ?>"><i
+                    class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="child-details.php" class="<?php if ($activePage == "child-details") {
+                echo "on";
+            } ?>"><i
+                    class="fa-solid fa-heart"></i> Child Details</a>
+            <a href="vaccination-dates.php" class="<?php if ($activePage == "vaccination-dates") {
+                echo "on";
+            } ?>"><i
+                    class="fa-solid fa-calendar-days"></i> Vaccination Dates</a>
+            <a href="book-hospital.php" class="<?php if ($activePage == "book-hospital") {
+                echo "on";
+            } ?>"><i
+                    class="fa-solid fa-hospital"></i> Book Hospital</a>
+            <a href="requests.php" class="<?php if ($activePage == "requests") {
+                echo "on";
+            } ?>"><i
+                    class="fa-solid fa-inbox"></i> My Requests</a>
+            <a href="reports.php" class="<?php if ($activePage == "reports") {
+                echo "on";
+            } ?>"><i
+                    class="fa-solid fa-file-lines"></i> Vaccination Reports</a>
 
             <div class="gap"></div>
             <div class="help"><b>Every dose counts</b>Keep every child protected and on schedule.</div>
@@ -55,11 +76,13 @@ if (!isset($activePage)) {
                 </div>
                 <div class="d-flex align-items-center gap-3">
                     <div class="dropdown">
-                        <div class="me d-flex align-items-center gap-2 fw-bold dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                        <div class="me d-flex align-items-center gap-2 fw-bold dropdown-toggle"
+                            data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
                             <div><?php echo $_SESSION['name']; ?><small>Parent Panel</small></div>
                         </div>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item text-danger" href="../logout.php"><i class="fa-solid fa-right-from-bracket me-2"></i> Logout</a></li>
+                            <li><a class="dropdown-item text-danger" href="../logout.php"><i
+                                        class="fa-solid fa-right-from-bracket me-2"></i> Logout</a></li>
                         </ul>
                     </div>
                 </div>
